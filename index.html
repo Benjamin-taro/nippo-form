@@ -79,8 +79,9 @@
       show('グループに届いたボタンから開いてください。', true);
       return;
     }
-    const [, month, day] = date.split('-').map(Number);
-    $('date').textContent = month + '/' + day + ' の日報';
+    const [year, month, day] = date.split('-').map(Number);
+    const weekday = '日月火水木金土'[new Date(date).getUTCDay()];
+    $('date').textContent = year + '年' + month + '月' + day + '日(' + weekday + ') の日報';
     const score = params.get('score');
     if (/^[1-5]$/.test(score) && !form.score.value) form.score.value = score;
     ready = true;
